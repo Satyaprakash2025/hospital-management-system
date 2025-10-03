@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        .logo {
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px 30px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .nav span {
+            margin: 0 20px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav a:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        /* Content area */
+        .container {
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+   <div class="logo">
+       Hospital Management System
+   </div> 
+
+   <div class="nav">
+       <span><a href="/doctoradd">Add Doctor</a></span>
+       <span><a href="/doctorlist">List Doctors</a></span>
+       <span><a href="/patientadd">Add Patient</a></span>
+       <span><a href="/patientlist">List Patients</a></span>
+       <span><a href="/appointment">Appointment</a></span>
+       <span><a href="/applist">AppointmentList</a></span>
+   </div>
+
+   <div class="container">
+       {% block content %}
+       {% endblock %}
+   </div>
+</body>
+</html>

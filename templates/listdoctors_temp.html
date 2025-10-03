@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display: flex; justify-content: center; margin-top: 30px;">
+    <table border="1" width="70%" cellpadding="10" style="border-collapse: collapse; text-align: center;">
+        <tr style="background-color: #f2f2f2;">
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Contact</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+        {% for row in qs %}
+        <tr>
+            <td>{{ row.name }}</td>
+            <td>{{ row.specialization }}</td>
+            <td>{{ row.contact }}</td>
+            <td><a href="{% url 'doctoredit' row.name %}">Edit</a></td>
+            <td><a href="{% url 'doctordelete' row.name %}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

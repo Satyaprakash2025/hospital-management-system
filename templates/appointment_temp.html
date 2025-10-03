@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <form method="POST" style="background: #f9f9f9; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        {% csrf_token %}
+        <table width="100%" cellpadding="8" style="border-collapse: collapse;">
+            <tr>
+                <td><strong>Patient Name</strong></td>
+                <td>
+                    <select name="patient" style="width: 100%; padding: 5px;">
+                        {% for row in qs2 %}
+                            <option value="{{ row.name }}">{{ row.name }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Doctor Name</strong></td>
+                <td>
+                    <select name="doctor" style="width: 100%; padding: 5px;">
+                        {% for row in qs1 %}
+                            <option value="{{ row.name }}">{{ row.name }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Date</strong></td>
+                <td><input type="date" name="date" style="width: 100%; padding: 5px;"></td>
+            </tr>
+            <tr>
+                <td><strong>Time</strong></td>
+                <td><input type="time" name="time" style="width: 100%; padding: 5px;"></td>
+            </tr>
+            <tr>
+                <td><strong>Description</strong></td>
+                <td><input type="text" name="desc" style="width: 100%; padding: 5px;"></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <input type="submit" value="Save" 
+                           style="padding: 8px 16px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+<div style="text-align: center; margin-top: 10px; color: green;">
+    {{ msg }}
+</div>
+{% endblock %}
